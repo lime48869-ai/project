@@ -10,7 +10,10 @@ const routes = [
     component: MainLayout,
     redirect: '/dashboard',
     children: [
-      { path: 'dashboard', name: 'Dashboard', component: () => import('@/views/Dashboard.vue'), meta: { title: '数据看板', icon: 'DataLine' } }
+      { path: 'dashboard', name: 'Dashboard', component: () => import('@/views/Dashboard.vue'), meta: { title: '数据看板', icon: 'DataLine' } },
+      { path: 'orders', name: 'Orders', component: () => import('@/views/Orders.vue'), meta: { title: '我的订单', icon: 'Tickets' } },
+      { path: 'orders/:id', name: 'OrderDetail', component: () => import('@/views/OrderDetail.vue'), meta: { title: '订单详情', hidden: true } },
+      { path: 'delivery', name: 'Delivery', component: () => import('@/views/Delivery.vue'), meta: { title: '配送任务池', icon: 'Van', roles: ['RIDER', 'ADMIN'] } }
     ]
   },
   { path: '/403', name: 'Forbidden', component: () => import('@/views/Forbidden.vue'), meta: { title: '无权限', public: true } },
