@@ -140,6 +140,36 @@
       </div>
     </template>
 
+    <el-dialog v-model="reviewVisible" title="评价商品" width="460px">
+      <el-form label-width="70px">
+        <el-form-item label="商品">
+          <el-select v-model="reviewForm.productId" style="width: 100%">
+            <el-option v-for="i in (order ? order.items : [])" :key="i.productId"
+                       :label="i.productName" :value="i.productId" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="评分">
+          <el-rate v-model="reviewForm.score" />
+        </el-form-item>
+        <el-form-item label="评价方式">
+          <el-radio-group v-model="reviewForm.anonymous">
+            <el-radio :value="false">实名</el-radio>
+            <el-radio :value="true">匿名</el-radio>
+          </el-radio-group>
+          <div class="field-tip">
+            实名评价显示「{{ myNickname }}」，匿名评价显示「匿名用户」；手机号不会公开。
+          </div>
+        </el-form-item>
+        <el-form-item label="评价">
+          <el-input v-model="reviewForm.content" type="textarea" :rows="3" maxlength="200" show-word-limit />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="reviewVisible = false">取消</el-button>
+        <el-button type="primary" :loading="submitting" @click="submitReview">提交评价</el-button>
+      </template>
+    </el-dialog>
+
     <SourceDrawer v-model="sourceVisible" :code="sourceCode" mode="full" />
 
     <el-dialog v-model="stockVisible" title="确认备货" width="480px">
@@ -175,11 +205,13 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Back } from '@element-plus/icons-vue'
 import { getOrder, payOrder, cancelOrder, stockOrder, deliverOrder, signOrder, rejectOrder } from '@/api/order'
+import { createReview } from '@/api/review'
+import { useUserStore } from '@/stores/user'
 import { money } from '@/utils/format'
 import StatusTag from '@/components/StatusTag.vue'
 import OrderTimeline from '@/components/OrderTimeline.vue'
@@ -187,11 +219,19 @@ import SourceDrawer from '@/components/SourceDrawer.vue'
 
 const route = useRoute()
 const router = useRouter()
+const userStore = useUserStore()
 
 const loading = ref(false)
+const submitting = ref(false)
 const order = ref(null)
 const sourceVisible = ref(false)
 const sourceCode = ref('')
+const reviewVisible = ref(false)
+const reviewForm = reactive({ productId: null, score: 5, content: '', anonymous: false })
+const myNickname = computed(() => {
+  const u = userStore.user || {}
+  return u.nickname || u.realName || u.username || '我'
+})
 const stockVisible = ref(false)
 const deliveryMode = ref('PLATFORM')
 const stocking = ref(false)
@@ -281,10 +321,32 @@ const handleAction = async action => {
       ElMessage.success('已拒收并退款')
       load()
     } else if (action === 'review') {
-      ElMessage.info('商品评价在商户运营单元接入')
+      reviewForm.productId = order.value.items[0] ? order.value.items[0].productId : null
+      reviewForm.score = 5
+      reviewForm.content = ''
+      reviewForm.anonymous = false
+      reviewVisible.value = true
     }
   } catch (e) {
     // 取消操作或接口异常
+  }
+}
+
+const submitReview = async () => {
+  if (!reviewForm.productId) {
+    ElMessage.warning('请选择商品')
+    return
+  }
+  submitting.value = true
+  try {
+    await createReview({ orderId: order.value.id, ...reviewForm })
+    ElMessage.success('评价成功')
+    reviewVisible.value = false
+    load()
+  } catch (e) {
+    // 拦截器已提示
+  } finally {
+    submitting.value = false
   }
 }
 
