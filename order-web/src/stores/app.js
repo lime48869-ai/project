@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia'
+import { unreadCount } from '@/api/notification'
+import { getCart } from '@/api/cart'
 
 /**
  * 应用级状态：侧边栏折叠、未读通知数、购物车件数
- * 说明：本单元只保留状态与折叠交互，通知与购物车计数随后接入对应接口
  */
 export const useAppStore = defineStore('app', {
   state: () => ({
@@ -16,14 +17,21 @@ export const useAppStore = defineStore('app', {
       this.sidebarCollapsed = !this.sidebarCollapsed
     },
 
-    /** TODO: 接入未读通知计数接口 */
     async refreshUnread() {
-      this.unread = 0
+      try {
+        this.unread = await unreadCount()
+      } catch (e) {
+        this.unread = 0
+      }
     },
 
-    /** TODO: 接入购物车查询接口 */
     async refreshCartCount() {
-      this.cartCount = 0
+      try {
+        const list = await getCart()
+        this.cartCount = list.reduce((sum, item) => sum + item.quantity, 0)
+      } catch (e) {
+        this.cartCount = 0
+      }
     }
   }
 })
