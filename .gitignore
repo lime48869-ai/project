@@ -1,0 +1,75 @@
+# ---- 操作系统与编辑器 ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# ---- Java / Maven ----
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+.mvn/timing.properties
+
+# ---- Node / 前端 ----
+node_modules/
+dist/
+dist-ssr/
+build/
+.output/
+.nuxt/
+.cache/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npmrc
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- 环境变量与密钥 ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# ---- Docker 运行时数据 ----
+docker-compose.override.yml
+**/data/mysql/
+**/data/redis/
+**/logs/
+**/uploads/
+*.pid
+
+# ---- 构建产物与压缩包 ----
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# ---- 系统生成 ----
+*.bak
+*.tmp
+*.orig

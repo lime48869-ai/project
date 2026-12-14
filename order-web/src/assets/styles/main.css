@@ -1,0 +1,265 @@
+/* ============================================================
+   黔鲜校园 · 贵州山地农产品校园订购与配送平台
+   设计语言：鲜采直达 · 现代校园生鲜市集（Fresh Orchard & Campus Express）
+   ============================================================ */
+:root {
+  --or-emerald: #047857;
+  --or-emerald-hover: #065f46;
+  --or-emerald-soft: #ecfdf5;
+  --or-citrus: #ea580c;
+  --or-citrus-soft: #fff7ed;
+  --or-amber: #d97706;
+  --or-amber-soft: #fef3c7;
+  --or-danger: #dc2626;
+  --or-danger-soft: #fef2f2;
+
+  --or-bg: #f6f7f9;
+  --or-surface: #ffffff;
+  --or-surface-subtle: #f9fafb;
+  --or-border: #e5e7eb;
+  --or-border-strong: #d1d5db;
+  --or-text: #111827;
+  --or-text-secondary: #4b5563;
+  --or-text-muted: #6b7280;
+
+  --or-radius-sm: 8px;
+  --or-radius: 12px;
+  --or-radius-lg: 16px;
+  --or-shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --or-shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.05);
+  --or-shadow-md: 0 12px 28px rgba(17, 24, 39, 0.08);
+
+  /* 兼容旧变量名 */
+  --oc-primary: var(--or-emerald);
+  --oc-primary-light: #10b981;
+  --oc-primary-dark: var(--or-emerald-hover);
+  --oc-accent: var(--or-citrus);
+  --oc-bg: var(--or-bg);
+  --oc-card: var(--or-surface);
+  --oc-border: var(--or-border);
+  --oc-text: var(--or-text);
+  --oc-text-secondary: var(--or-text-secondary);
+  --oc-radius: var(--or-radius);
+  --oc-shadow: var(--or-shadow-xs);
+
+  /* Element Plus 令牌覆写 */
+  --el-color-primary: #047857;
+  --el-color-primary-light-3: #349579;
+  --el-color-primary-light-5: #6bb59f;
+  --el-color-primary-light-7: #a7d5c7;
+  --el-color-primary-light-8: #c6e4db;
+  --el-color-primary-light-9: #ecfdf5;
+  --el-color-primary-dark-2: #065f46;
+  --el-color-success: #15803d;
+  --el-color-warning: #d97706;
+  --el-color-danger: #dc2626;
+  --el-border-color: #e2e6ec;
+  --el-border-radius-base: 8px;
+  --el-font-family: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--or-bg);
+  color: var(--or-text);
+  font-family: var(--el-font-family);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--or-emerald);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--or-emerald-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--or-emerald);
+  outline-offset: 2px;
+}
+
+.page-container {
+  padding: 24px 28px 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--or-text);
+  line-height: 1.25;
+}
+
+.page-header .subtitle {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--or-text-secondary);
+}
+
+.card {
+  background: var(--or-surface);
+  border: 1px solid var(--or-border);
+  border-radius: var(--or-radius);
+  box-shadow: var(--or-shadow-xs);
+  padding: 20px 22px;
+}
+
+.card + .card {
+  margin-top: 16px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--or-text);
+  margin-bottom: 16px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--or-border);
+}
+
+.muted {
+  color: var(--or-text-secondary);
+  font-size: 13px;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, Monaco, monospace;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-primary { color: var(--or-emerald); font-weight: 600; }
+.text-danger { color: var(--or-danger); }
+.text-warning { color: var(--or-amber); }
+.text-success { color: #15803d; }
+
+.flex { display: flex; align-items: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.ml-8 { margin-left: 8px; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-12 { margin-bottom: 12px; }
+
+.pagination-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.empty-block {
+  padding: 44px 16px;
+  text-align: center;
+  color: var(--or-text-muted);
+  font-size: 13.5px;
+}
+
+.el-table {
+  --el-table-header-bg-color: var(--or-surface-subtle);
+  --el-table-border-color: #eef0f3;
+  --el-table-row-hover-bg-color: #f4faf7;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  color: var(--or-text-secondary);
+  font-size: 12.5px;
+  padding: 11px 0;
+}
+
+.el-table td.el-table__cell {
+  padding: 12px 0;
+}
+
+.el-button {
+  font-weight: 500;
+}
+
+.el-dialog {
+  border-radius: 14px;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--or-border);
+  padding: 18px 22px 14px;
+  margin-right: 0;
+}
+
+.el-dialog__body {
+  padding: 20px 22px;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid var(--or-border);
+  padding: 14px 22px;
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px 14px 32px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
