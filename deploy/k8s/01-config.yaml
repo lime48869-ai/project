@@ -1,0 +1,36 @@
+# ============================================================
+# 配置外置：ConfigMap（非敏感）+ Secret（密码/密钥）
+# ============================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: order-config
+  namespace: agri-order
+data:
+  MYSQL_HOST: "mysql"
+  MYSQL_PORT: "3306"
+  MYSQL_DB: "agri_order"
+  MYSQL_USER: "root"
+  UPLOAD_DIR: "/app/uploads"
+  TZ: "Asia/Shanghai"
+  # 溯源平台对接：同集群不同 Namespace 时用 Service DNS
+  TRACE_ENABLED: "true"
+  TRACE_BASE_URL: "http://app.agri-trace.svc.cluster.local:8080"
+  TRACE_WEB_URL: "http://agri-trace.local"
+  TRACE_CONNECT_TIMEOUT: "2000"
+  TRACE_READ_TIMEOUT: "5000"
+  # 上线前置 true：示例密钥将导致启动失败
+  SECURITY_STRICT: "false"
+  API_DOCS_ENABLED: "true"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: order-secret
+  namespace: agri-order
+type: Opaque
+stringData:
+  MYSQL_PASSWORD: "order123456"
+  JWT_SECRET: "agri-order-campus-platform-secret-key-2026-gz"
+  # 必须与 agri-trace 的 TRACE_ACCESS_SECRET 完全一致
+  TRACE_ACCESS_SECRET: "agri-trace-order-2026"
