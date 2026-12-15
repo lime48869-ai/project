@@ -1,0 +1,49 @@
+# ============================================================
+# 校园农产品订购与配送平台 · 后端镜像（多阶段构建）
+# 构建（在 校园农产品配送平台 目录执行）：
+#   docker build -f deploy/docker/Dockerfile.api -t agriorder/api:v1 .
+#
+# 说明：pom.xml 的编译目标为 Java 17（与 JDK 21 完全兼容）。
+#       若要用 Java 21 运行时，把下面两个基础镜像换成
+#       maven:3.9-eclipse-temurin-21 / eclipse-temurin:21-jre-alpine，
+#       并把 pom 的 java.version 改为 21 即可。
+# ============================================================
+
+# ---------- 构建阶段 ----------
+FROM maven:3.9-eclipse-temurin-17 AS builder
+WORKDIR /build
+
+# 依赖镜像加速（国内构建）
+COPY deploy/docker/maven-settings.xml /root/.m2/settings.xml
+
+COPY order-server/pom.xml ./
+COPY order-server/src ./src
+# 直接构建：避免 dependency:go-offline 在镜像源不稳定时失败；
+# retryHandler 参数提升弱网下的下载成功率
+RUN mvn -B -q clean package -DskipTests -Dmaven.wagon.http.retryHandler.count=3
+
+# ---------- 运行阶段 ----------
+FROM eclipse-temurin:17-jre-alpine
+
+LABEL maintainer="agri-order" \
+      description="校园农产品订购与配送平台 - 后端服务"
+
+ENV TZ=Asia/Shanghai \
+    JAVA_OPTS="-Xms256m -Xmx512m -XX:+UseG1GC"
+
+RUN apk add --no-cache tzdata curl \
+    && addgroup -S app \
+    && adduser -S app -G app \
+    && mkdir -p /app/uploads \
+    && chown -R app:app /app
+
+WORKDIR /app
+COPY --from=builder /build/target/app.jar /app/app.jar
+
+USER app
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8080/api/health || exit 1
+
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -Duser.timezone=Asia/Shanghai -jar /app/app.jar"]
