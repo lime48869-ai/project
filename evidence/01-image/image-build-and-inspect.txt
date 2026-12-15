@@ -1,0 +1,20 @@
+=== Docker & Compose Version ===
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+
+=== Project Images ===
+REPOSITORY                                                     TAG                  IMAGE ID       CREATED        SIZE
+agritrace/web                                                  1.0.0                0172bbc66d2b   5 days ago     93.9MB
+agritrace/server                                               1.0.0                f53915636ca5   5 days ago     366MB
+agriorder/api                                                  v1                   715e8463a151   5 days ago     342MB
+agriorder/web                                                  v1                   d08c3835acc9   5 days ago     93.9MB
+redis                                                          7-alpine             8da19c7399dc   7 weeks ago    57.8MB
+mysql                                                          8.0                  7dcddc01f13b   7 months ago   1.1GB
+mysql                                                          8.0.46               7dcddc01f13b   7 months ago   1.1GB
+goharbor/redis-photon                                          v2.11.0              a7fad8c1072a   2 years ago    232MB
+
+=== Image Inspect Summary ===
+Image=[agritrace/server:1.0.0] User=app ExposedPorts=map[8080/tcp:{}] Size=366109756 WorkDir=/app
+Image=[agritrace/web:1.0.0] User= ExposedPorts=map[80/tcp:{}] Size=93848705 WorkDir=
+Image=[agriorder/api:v1] User=app ExposedPorts=map[8080/tcp:{}] Size=342384630 WorkDir=/app
+Image=[agriorder/web:v1] User= ExposedPorts=map[80/tcp:{}] Size=93854711 WorkDir=

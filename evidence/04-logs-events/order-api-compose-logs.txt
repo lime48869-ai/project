@@ -1,0 +1,40 @@
+﻿ :: Spring Boot ::                (v3.2.5)
+
+2026-12-15 15:27:55.690 [main] INFO  c.agriorder.OrderServerApplication - Starting OrderServerApplication v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by app in /app)
+2026-12-15 15:27:55.851 [main] DEBUG c.agriorder.OrderServerApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-12-15 15:27:55.863 [main] INFO  c.agriorder.OrderServerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-15 15:28:00.964 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-15 15:28:00.987 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-15 15:28:00.989 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-15 15:28:01.071 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-15 15:28:01.076 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4665 ms
+2026-12-15 15:28:03.946 [main] WARN  c.a.config.SecurityStartupValidator - 安全配置检查未通过：JWT_SECRET 仍是仓库内置示例值；TRACE_ACCESS_SECRET 仍是仓库内置示例值。当前为宽松模式（order.security.strict=false），仅可用于本地开发。
+2026-12-15 15:28:05.619 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-12-15 15:28:05.653 [main] INFO  c.agriorder.OrderServerApplication - Started OrderServerApplication in 15.466 seconds (process running for 18.628)
+2026-12-15 15:28:08.478 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15 15:28:08.478 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-15 15:28:08.480 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-12-15 19:59:52.255 [main] INFO  c.agriorder.OrderServerApplication - Starting OrderServerApplication v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by app in /app)
+2026-12-15 19:59:52.260 [main] DEBUG c.agriorder.OrderServerApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-12-15 19:59:52.270 [main] INFO  c.agriorder.OrderServerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-15 19:59:55.969 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-15 19:59:55.986 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-15 19:59:55.986 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-12-15 19:59:56.038 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-15 19:59:56.039 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3336 ms
+2026-12-15 19:59:58.013 [main] WARN  c.a.config.SecurityStartupValidator - 安全配置检查未通过：JWT_SECRET 仍是仓库内置示例值；TRACE_ACCESS_SECRET 仍是仓库内置示例值。当前为宽松模式（order.security.strict=false），仅可用于本地开发。
+2026-12-15 19:59:59.464 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-12-15 19:59:59.484 [main] INFO  c.agriorder.OrderServerApplication - Started OrderServerApplication in 9.646 seconds (process running for 12.032)
+2026-12-15 20:00:03.056 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15 20:00:03.057 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-15 20:00:03.058 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-12-15 20:17:44.512 [http-nio-8080-exec-5] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 944 ms
