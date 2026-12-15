@@ -1,0 +1,109 @@
+# ============================================================
+# 校园农产品订购与配送平台 · Docker Compose（三服务）
+# 启动：cd deploy/docker && cp .env.example .env && docker compose up -d --build
+# 端口说明：8081 / 18081 / 3308，避免与溯源平台（80 / 18080 / 3307）冲突
+# ============================================================
+name: agri-order
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: order-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-order123456}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-agri_order}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-authentication-plugin=mysql_native_password
+    ports:
+      # 默认只绑定回环地址：调试可用客户端从宿主机连，公网不可达
+      - "${BIND_ADDR:-127.0.0.1}:${MYSQL_PORT:-3308}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 首次启动按文件名顺序执行 schema.sql → seed.sql
+      - ../../database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-order123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - order-net
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.api
+    image: agriorder/api:v1
+    container_name: order-api
+    restart: unless-stopped
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DB: ${MYSQL_DATABASE:-agri_order}
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_ROOT_PASSWORD:-order123456}
+      JWT_SECRET: ${JWT_SECRET:-agri-order-campus-platform-secret-key-2026-gz}
+      UPLOAD_DIR: /app/uploads
+      # 溯源平台对接（软依赖）：默认指向宿主机上的溯源平台后端
+      TRACE_ENABLED: ${TRACE_ENABLED:-true}
+      TRACE_BASE_URL: ${TRACE_BASE_URL:-http://host.docker.internal:18080}
+      TRACE_CONNECT_TIMEOUT: ${TRACE_CONNECT_TIMEOUT:-2000}
+      TRACE_READ_TIMEOUT: ${TRACE_READ_TIMEOUT:-5000}
+      # 必须与溯源平台的 TRACE_ACCESS_SECRET 完全一致
+      TRACE_ACCESS_SECRET: ${TRACE_ACCESS_SECRET:-agri-trace-order-2026}
+      # 溯源平台前端对外地址，用于订单详情一键持票跳转官方溯源护照
+      TRACE_WEB_URL: ${TRACE_WEB_URL:-http://localhost}
+      # true 时使用示例密钥将直接拒绝启动（生产必须开启，见 README 2.5）
+      SECURITY_STRICT: ${SECURITY_STRICT:-false}
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-true}
+      TZ: Asia/Shanghai
+    ports:
+      # API 由同网络内的 nginx 反代，默认不对公网开放
+      - "${BIND_ADDR:-127.0.0.1}:${APP_PORT:-18081}:8080"
+    extra_hosts:
+      # Linux 下让 host.docker.internal 指向宿主机（Docker Desktop 已内置）
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - upload-data:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    networks:
+      - order-net
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.web
+    image: agriorder/web:v1
+    container_name: order-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8081}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - order-net
+
+volumes:
+  mysql-data:
+    name: agri-order-mysql-data
+  upload-data:
+    name: agri-order-upload-data
+
+networks:
+  order-net:
+    name: agri-order-net
+    driver: bridge
