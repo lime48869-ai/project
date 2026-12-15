@@ -1,0 +1,97 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: order-server
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:agri_order}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# ---------- MyBatis-Plus ----------
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: null
+
+# ---------- 业务配置 ----------
+order:
+  # 安全配置检查：true 时若仍使用示例密钥/缺密钥则拒绝启动（生产必须开启）
+  security:
+    strict: ${SECURITY_STRICT:false}
+  jwt:
+    secret: ${JWT_SECRET:agri-order-campus-platform-secret-key-2026-gz}
+    expire-seconds: ${JWT_EXPIRE:86400}
+    header: Authorization
+    prefix: "Bearer "
+  upload:
+    dir: ${UPLOAD_DIR:./uploads}
+    url-prefix: /uploads/
+  order:
+    # 未支付订单保留时长（分钟），仅用于展示提示，不做过期自动取消
+    unpaid-expire-minutes: 30
+
+# ---------- 溯源平台对接（软依赖，故障降级） ----------
+integration:
+  trace:
+    enabled: ${TRACE_ENABLED:true}
+    base-url: ${TRACE_BASE_URL:http://localhost:18080}
+    connect-timeout-ms: ${TRACE_CONNECT_TIMEOUT:2000}
+    read-timeout-ms: ${TRACE_READ_TIMEOUT:5000}
+    cache-ttl-seconds: ${TRACE_CACHE_TTL:300}
+    # 与溯源平台共享的服务密钥，必须与 TRACE_ACCESS_SECRET 一致
+    access-secret: ${TRACE_ACCESS_SECRET:agri-trace-order-2026}
+    # 溯源平台前端对外地址（本地开发默认 5173，Compose/生产由环境变量覆盖）
+    public-web-url: ${TRACE_WEB_URL:http://localhost:5173}
+    ticket-ttl-seconds: ${TRACE_ACCESS_TTL:300}
+
+# ---------- 接口文档 ----------
+springdoc:
+  api-docs:
+    # 生产建议关闭：API_DOCS_ENABLED=false
+    enabled: ${API_DOCS_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  group-configs:
+    - group: default
+      paths-to-match: /api/**
+      packages-to-scan: com.agriorder.controller
+
+knife4j:
+  enable: ${API_DOCS_ENABLED:true}
+  setting:
+    language: zh_cn
+
+logging:
+  level:
+    root: info
+    com.agriorder: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
