@@ -1,0 +1,24 @@
+=== MySQL 容器删除重建持久化实测 (2026-12-16 22:12:42) ===
+--- [1] 重建步骤（保留命名数据卷 agri-order-mysql-data）---
+$ docker exec order-mysql mysql -uroot agri_order -e "SELECT COUNT(*) AS sale_order_count FROM sale_order; SELECT COUNT(*) AS user_count FROM sys_user;"
+  -> sale_order_count=20, user_count=12
+$ docker rm -f order-mysql
+  -> order-mysql
+$ docker compose -f deploy/docker/docker-compose.yml up -d mysql
+  -> Container order-mysql Creating -> Created -> Starting -> Started (Healthy)
+
+--- [2] 重建后容器状态与持久化数据核验 ---
+NAMES         IMAGE              STATUS
+order-mysql   mysql:8.0          Up 9 seconds (healthy)
+order-web     agriorder/web:v1   Up 6 minutes (healthy)
+order-api     agriorder/api:v1   Up 6 minutes (healthy)
+
+sale_order_count
+20
+user_count
+12
+
+GET http://localhost:8081/api/health -> {"code":200,"message":"success","data":{"status":"UP","service":"order-server","time":"2026-12-16T22:12:43.211097213"}}
+--- [3] 交付包 compose.yaml 静态校验（docker compose -f compose.yaml config）---
+校验通过（exit=0），仅 web 服务对外暴露 8081->80 端口（mysql 与 api 仅 order-net 内网互通）。
+

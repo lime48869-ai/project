@@ -1,40 +1,80 @@
-﻿ :: Spring Boot ::                (v3.2.5)
-
-2026-12-15 15:27:55.690 [main] INFO  c.agriorder.OrderServerApplication - Starting OrderServerApplication v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by app in /app)
-2026-12-15 15:27:55.851 [main] DEBUG c.agriorder.OrderServerApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
-2026-12-15 15:27:55.863 [main] INFO  c.agriorder.OrderServerApplication - No active profile set, falling back to 1 default profile: "default"
-2026-12-15 15:28:00.964 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-12-15 15:28:00.987 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-12-15 15:28:00.989 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
-2026-12-15 15:28:01.071 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-12-15 15:28:01.076 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4665 ms
-2026-12-15 15:28:03.946 [main] WARN  c.a.config.SecurityStartupValidator - 安全配置检查未通过：JWT_SECRET 仍是仓库内置示例值；TRACE_ACCESS_SECRET 仍是仓库内置示例值。当前为宽松模式（order.security.strict=false），仅可用于本地开发。
-2026-12-15 15:28:05.619 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
-2026-12-15 15:28:05.653 [main] INFO  c.agriorder.OrderServerApplication - Started OrderServerApplication in 15.466 seconds (process running for 18.628)
-2026-12-15 15:28:08.478 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-12-15 15:28:08.478 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-12-15 15:28:08.480 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
-
-  .   ____          _            __ _ _
- /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
-( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
- \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
-  '  |____| .__|_| |_|_| |_\__, | / / / /
- =========|_|==============|___/=/_/_/_/
- :: Spring Boot ::                (v3.2.5)
-
-2026-12-15 19:59:52.255 [main] INFO  c.agriorder.OrderServerApplication - Starting OrderServerApplication v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by app in /app)
-2026-12-15 19:59:52.260 [main] DEBUG c.agriorder.OrderServerApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
-2026-12-15 19:59:52.270 [main] INFO  c.agriorder.OrderServerApplication - No active profile set, falling back to 1 default profile: "default"
-2026-12-15 19:59:55.969 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-12-15 19:59:55.986 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-12-15 19:59:55.986 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
-2026-12-15 19:59:56.038 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-12-15 19:59:56.039 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3336 ms
-2026-12-15 19:59:58.013 [main] WARN  c.a.config.SecurityStartupValidator - 安全配置检查未通过：JWT_SECRET 仍是仓库内置示例值；TRACE_ACCESS_SECRET 仍是仓库内置示例值。当前为宽松模式（order.security.strict=false），仅可用于本地开发。
-2026-12-15 19:59:59.464 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
-2026-12-15 19:59:59.484 [main] INFO  c.agriorder.OrderServerApplication - Started OrderServerApplication in 9.646 seconds (process running for 12.032)
-2026-12-15 20:00:03.056 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-12-15 20:00:03.057 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-12-15 20:00:03.058 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-12-15 20:17:44.512 [http-nio-8080-exec-5] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 944 ms
+﻿2026-12-16T14:11:44.449522230Z 2026-12-16 22:11:44.449 [http-nio-8080-exec-3] DEBUG c.a.m.SaleOrderMapper.selectById - ==> Parameters: 21(Long)
+2026-12-16T14:11:44.451388292Z 2026-12-16 22:11:44.451 [http-nio-8080-exec-3] DEBUG c.a.m.SaleOrderMapper.selectById - <==      Total: 1
+2026-12-16T14:11:44.458190083Z 2026-12-16 22:11:44.457 [http-nio-8080-exec-3] WARN  c.a.exception.GlobalExceptionHandler - 业务异常: 当前状态（待备货）不允许该操作，目标状态：待备货
+2026-12-16T14:11:44.483484673Z 2026-12-16 22:11:44.483 [http-nio-8080-exec-4] DEBUG c.a.m.SaleOrderMapper.selectById - ==>  Preparing: SELECT id,order_no,student_id,merchant_id,total_amount,status,delivery_mode,receiver_name,receiver_phone,receiver_address,remark,paid_at,finished_at,created_at,updated_at FROM sale_order WHERE id=?
+2026-12-16T14:11:44.483679619Z 2026-12-16 22:11:44.483 [http-nio-8080-exec-4] DEBUG c.a.m.SaleOrderMapper.selectById - ==> Parameters: 21(Long)
+2026-12-16T14:11:44.485063587Z 2026-12-16 22:11:44.484 [http-nio-8080-exec-4] DEBUG c.a.m.SaleOrderMapper.selectById - <==      Total: 1
+2026-12-16T14:11:44.485774038Z 2026-12-16 22:11:44.485 [http-nio-8080-exec-4] DEBUG c.a.m.S.updateStatusIfMatch - ==>  Preparing: UPDATE sale_order SET status = ? WHERE id = ? AND status = ?
+2026-12-16T14:11:44.486321475Z 2026-12-16 22:11:44.486 [http-nio-8080-exec-4] DEBUG c.a.m.S.updateStatusIfMatch - ==> Parameters: STOCKED(String), 21(Long), PAID(String)
+2026-12-16T14:11:44.489106886Z 2026-12-16 22:11:44.488 [http-nio-8080-exec-4] DEBUG c.a.m.S.updateStatusIfMatch - <==    Updates: 1
+2026-12-16T14:11:44.490038871Z 2026-12-16 22:11:44.489 [http-nio-8080-exec-4] DEBUG c.a.m.OrderStatusLogMapper.insert - ==>  Preparing: INSERT INTO order_status_log ( order_id, from_status, to_status, operator_id, action, remark ) VALUES ( ?, ?, ?, ?, ?, ? )
+2026-12-16T14:11:44.490722409Z 2026-12-16 22:11:44.490 [http-nio-8080-exec-4] DEBUG c.a.m.OrderStatusLogMapper.insert - ==> Parameters: 21(Long), PAID(String), STOCKED(String), 2(Long), STOCK(String), 商户备货完成，已推送骑手平台(String)
+2026-12-16T14:11:44.492217998Z 2026-12-16 22:11:44.491 [http-nio-8080-exec-4] DEBUG c.a.m.OrderStatusLogMapper.insert - <==    Updates: 1
+2026-12-16T14:11:44.498636513Z 2026-12-16 22:11:44.498 [http-nio-8080-exec-4] DEBUG c.a.m.SaleOrderMapper.updateById - ==>  Preparing: UPDATE sale_order SET delivery_mode=? WHERE id=?
+2026-12-16T14:11:44.498765571Z 2026-12-16 22:11:44.498 [http-nio-8080-exec-4] DEBUG c.a.m.SaleOrderMapper.updateById - ==> Parameters: PLATFORM(String), 21(Long)
+2026-12-16T14:11:44.500185553Z 2026-12-16 22:11:44.499 [http-nio-8080-exec-4] DEBUG c.a.m.SaleOrderMapper.updateById - <==    Updates: 1
+2026-12-16T14:11:44.502092436Z 2026-12-16 22:11:44.501 [http-nio-8080-exec-4] DEBUG c.a.mapper.DeliveryTaskMapper.insert - ==>  Preparing: INSERT INTO delivery_task ( order_id, status ) VALUES ( ?, ? )
+2026-12-16T14:11:44.502991389Z 2026-12-16 22:11:44.502 [http-nio-8080-exec-4] DEBUG c.a.mapper.DeliveryTaskMapper.insert - ==> Parameters: 21(Long), PENDING(String)
+2026-12-16T14:11:44.504951921Z 2026-12-16 22:11:44.504 [http-nio-8080-exec-4] DEBUG c.a.mapper.DeliveryTaskMapper.insert - <==    Updates: 1
+2026-12-16T14:11:44.506051548Z 2026-12-16 22:11:44.505 [http-nio-8080-exec-4] DEBUG c.a.mapper.NotificationMapper.insert - ==>  Preparing: INSERT INTO notification ( user_id, title, content, biz_type, biz_id, is_read ) VALUES ( ?, ?, ?, ?, ?, ? )
+2026-12-16T14:11:44.506789070Z 2026-12-16 22:11:44.506 [http-nio-8080-exec-4] DEBUG c.a.mapper.NotificationMapper.insert - ==> Parameters: 8(Long), 商户已备货(String), 订单 SO202612162211440073 已备货，等待骑手接单。(String), ORDER(String), 21(Long), 0(Integer)
+2026-12-16T14:11:44.508422555Z 2026-12-16 22:11:44.508 [http-nio-8080-exec-4] DEBUG c.a.mapper.NotificationMapper.insert - <==    Updates: 1
+2026-12-16T14:11:44.509006207Z 2026-12-16 22:11:44.508 [http-nio-8080-exec-4] INFO  c.a.service.impl.OrderServiceImpl - 订单备货: SO202612162211440073 mode=PLATFORM
+2026-12-16T14:11:44.539592697Z 2026-12-16 22:11:44.539 [http-nio-8080-exec-6] DEBUG c.a.m.SaleOrderMapper.selectById - ==>  Preparing: SELECT id,order_no,student_id,merchant_id,total_amount,status,delivery_mode,receiver_name,receiver_phone,receiver_address,remark,paid_at,finished_at,created_at,updated_at FROM sale_order WHERE id=?
+2026-12-16T14:11:44.540001469Z 2026-12-16 22:11:44.539 [http-nio-8080-exec-6] DEBUG c.a.m.SaleOrderMapper.selectById - ==> Parameters: 21(Long)
+2026-12-16T14:11:44.541586721Z 2026-12-16 22:11:44.541 [http-nio-8080-exec-6] DEBUG c.a.m.SaleOrderMapper.selectById - <==      Total: 1
+2026-12-16T14:11:44.542172805Z 2026-12-16 22:11:44.541 [http-nio-8080-exec-6] DEBUG c.a.m.D.selectVoByOrderId - ==>  Preparing: SELECT t.id, t.order_id, o.order_no, t.rider_id, r.real_name AS rider_name, t.status, t.claim_time, t.deliver_time, t.remark, o.receiver_name, o.receiver_phone, o.receiver_address, m.org_name AS merchant_name, o.total_amount, o.created_at, o.delivery_mode, (SELECT COUNT(*) FROM sale_order_item i WHERE i.order_id = o.id) AS item_count FROM delivery_task t JOIN sale_order o ON o.id = t.order_id LEFT JOIN sys_user r ON r.id = t.rider_id LEFT JOIN sys_user m ON m.id = o.merchant_id WHERE t.order_id = ?
+2026-12-16T14:11:44.542730739Z 2026-12-16 22:11:44.542 [http-nio-8080-exec-6] DEBUG c.a.m.D.selectVoByOrderId - ==> Parameters: 21(Long)
+2026-12-16T14:11:44.547537499Z 2026-12-16 22:11:44.547 [http-nio-8080-exec-6] DEBUG c.a.m.D.selectVoByOrderId - <==      Total: 1
+2026-12-16T14:11:44.549672427Z 2026-12-16 22:11:44.549 [http-nio-8080-exec-6] WARN  c.a.exception.GlobalExceptionHandler - 业务异常: 无权查看该配送任务
+2026-12-16T14:11:44.605107605Z 2026-12-16 22:11:44.604 [http-nio-8080-exec-8] DEBUG c.a.m.SaleOrderMapper.selectById - ==>  Preparing: SELECT id,order_no,student_id,merchant_id,total_amount,status,delivery_mode,receiver_name,receiver_phone,receiver_address,remark,paid_at,finished_at,created_at,updated_at FROM sale_order WHERE id=?
+2026-12-16T14:11:44.605398151Z 2026-12-16 22:11:44.605 [http-nio-8080-exec-8] DEBUG c.a.m.SaleOrderMapper.selectById - ==> Parameters: 21(Long)
+2026-12-16T14:11:44.607105407Z 2026-12-16 22:11:44.606 [http-nio-8080-exec-8] DEBUG c.a.m.SaleOrderMapper.selectById - <==      Total: 1
+2026-12-16T14:11:44.608917251Z 2026-12-16 22:11:44.608 [http-nio-8080-exec-8] DEBUG c.a.m.DeliveryTaskMapper.selectList - ==>  Preparing: SELECT id,order_id,rider_id,status,claim_time,deliver_time,remark FROM delivery_task WHERE (order_id = ?)
+2026-12-16T14:11:44.609111184Z 2026-12-16 22:11:44.608 [http-nio-8080-exec-8] DEBUG c.a.m.DeliveryTaskMapper.selectList - ==> Parameters: 21(Long)
+2026-12-16T14:11:44.610436795Z 2026-12-16 22:11:44.610 [http-nio-8080-exec-8] DEBUG c.a.m.DeliveryTaskMapper.selectList - <==      Total: 1
+2026-12-16T14:11:44.611660972Z 2026-12-16 22:11:44.611 [http-nio-8080-exec-8] WARN  c.a.exception.GlobalExceptionHandler - 业务异常: 当前状态（待配送）不允许该操作，目标状态：已签收
+2026-12-16T14:11:44.635511776Z 2026-12-16 22:11:44.635 [http-nio-8080-exec-5] DEBUG c.a.m.SaleOrderMapper.selectById - ==>  Preparing: SELECT id,order_no,student_id,merchant_id,total_amount,status,delivery_mode,receiver_name,receiver_phone,receiver_address,remark,paid_at,finished_at,created_at,updated_at FROM sale_order WHERE id=?
+2026-12-16T14:11:44.635667451Z 2026-12-16 22:11:44.635 [http-nio-8080-exec-5] DEBUG c.a.m.SaleOrderMapper.selectById - ==> Parameters: 2(Long)
+2026-12-16T14:11:44.637509144Z 2026-12-16 22:11:44.637 [http-nio-8080-exec-5] DEBUG c.a.m.SaleOrderMapper.selectById - <==      Total: 1
+2026-12-16T14:11:44.638257002Z 2026-12-16 22:11:44.637 [http-nio-8080-exec-5] WARN  c.a.exception.GlobalExceptionHandler - 业务异常: 无权查看该订单
+2026-12-16T14:11:44.660215718Z 2026-12-16 22:11:44.659 [http-nio-8080-exec-9] WARN  c.a.exception.GlobalExceptionHandler - 业务异常: 当前角色无权执行该操作，需要：ADMIN/MERCHANT
+2026-12-16T14:11:44.684611599Z 2026-12-16 22:11:44.684 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sale_order
+2026-12-16T14:11:44.684873572Z 2026-12-16 22:11:44.684 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==> Parameters: 
+2026-12-16T14:11:44.686168633Z 2026-12-16 22:11:44.685 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - <==      Total: 1
+2026-12-16T14:11:44.689240892Z 2026-12-16 22:11:44.688 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sale_order WHERE (created_at >= ?)
+2026-12-16T14:11:44.689718781Z 2026-12-16 22:11:44.689 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==> Parameters: 2026-12-16T00:00(LocalDateTime)
+2026-12-16T14:11:44.690749777Z 2026-12-16 22:11:44.690 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - <==      Total: 1
+2026-12-16T14:11:44.692556997Z 2026-12-16 22:11:44.692 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sale_order WHERE (status = ?)
+2026-12-16T14:11:44.692744386Z 2026-12-16 22:11:44.692 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==> Parameters: SIGNED(String)
+2026-12-16T14:11:44.693920521Z 2026-12-16 22:11:44.693 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - <==      Total: 1
+2026-12-16T14:11:44.695051105Z 2026-12-16 22:11:44.694 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sale_order WHERE (status = ?)
+2026-12-16T14:11:44.695906430Z 2026-12-16 22:11:44.695 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==> Parameters: CANCELLED(String)
+2026-12-16T14:11:44.697798173Z 2026-12-16 22:11:44.697 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - <==      Total: 1
+2026-12-16T14:11:44.699553622Z 2026-12-16 22:11:44.699 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sale_order WHERE (status = ?)
+2026-12-16T14:11:44.700032289Z 2026-12-16 22:11:44.699 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==> Parameters: DELIVERING(String)
+2026-12-16T14:11:44.701165204Z 2026-12-16 22:11:44.700 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - <==      Total: 1
+2026-12-16T14:11:44.702066538Z 2026-12-16 22:11:44.701 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sale_order WHERE (status = ?)
+2026-12-16T14:11:44.702212034Z 2026-12-16 22:11:44.702 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==> Parameters: PAID(String)
+2026-12-16T14:11:44.703350435Z 2026-12-16 22:11:44.703 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - <==      Total: 1
+2026-12-16T14:11:44.706276959Z 2026-12-16 22:11:44.705 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sale_order WHERE (status = ? AND EXISTS (SELECT 1 FROM order_status_log l WHERE l.order_id = sale_order.id AND l.action = 'CANCEL' AND l.remark LIKE '%缺货%'))
+2026-12-16T14:11:44.707095929Z 2026-12-16 22:11:44.706 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - ==> Parameters: CANCELLED(String)
+2026-12-16T14:11:44.708315576Z 2026-12-16 22:11:44.708 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectCount - <==      Total: 1
+2026-12-16T14:11:44.708800536Z 2026-12-16 22:11:44.708 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.totalSales - ==>  Preparing: SELECT IFNULL(SUM(total_amount), 0) FROM sale_order WHERE status IN ('PAID', 'STOCKED', 'DELIVERING', 'SIGNED')
+2026-12-16T14:11:44.708923435Z 2026-12-16 22:11:44.708 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.totalSales - ==> Parameters: 
+2026-12-16T14:11:44.710674138Z 2026-12-16 22:11:44.710 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.totalSales - <==      Total: 1
+2026-12-16T14:11:44.713451909Z 2026-12-16 22:11:44.713 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectList - ==>  Preparing: SELECT id,order_no,student_id,merchant_id,total_amount,status,delivery_mode,receiver_name,receiver_phone,receiver_address,remark,paid_at,finished_at,created_at,updated_at FROM sale_order WHERE (created_at >= ? AND status IN (?,?,?,?))
+2026-12-16T14:11:44.714393693Z 2026-12-16 22:11:44.714 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectList - ==> Parameters: 2026-12-16T00:00(LocalDateTime), PAID(String), STOCKED(String), DELIVERING(String), SIGNED(String)
+2026-12-16T14:11:44.717419557Z 2026-12-16 22:11:44.717 [http-nio-8080-exec-10] DEBUG c.a.m.SaleOrderMapper.selectList - <==      Total: 4
+2026-12-16T14:11:44.719269176Z 2026-12-16 22:11:44.718 [http-nio-8080-exec-10] DEBUG c.a.m.StatsMapper.avgFulfillMinutes - ==>  Preparing: SELECT IFNULL(AVG(TIMESTAMPDIFF(MINUTE, created_at, finished_at)), 0) FROM sale_order WHERE status = 'SIGNED' AND finished_at IS NOT NULL
+2026-12-16T14:11:44.719344617Z 2026-12-16 22:11:44.719 [http-nio-8080-exec-10] DEBUG c.a.m.StatsMapper.avgFulfillMinutes - ==> Parameters: 
+2026-12-16T14:11:44.720972265Z 2026-12-16 22:11:44.720 [http-nio-8080-exec-10] DEBUG c.a.m.StatsMapper.avgFulfillMinutes - <==      Total: 1
+2026-12-16T14:11:44.722491583Z 2026-12-16 22:11:44.721 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.countByStatus - ==>  Preparing: SELECT status AS code, COUNT(*) AS count, IFNULL(SUM(total_amount), 0) AS amount FROM sale_order GROUP BY status
+2026-12-16T14:11:44.722510339Z 2026-12-16 22:11:44.722 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.countByStatus - ==> Parameters: 
+2026-12-16T14:11:44.724694695Z 2026-12-16 22:11:44.724 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.countByStatus - <==      Total: 7
+2026-12-16T14:11:44.726086277Z 2026-12-16 22:11:44.725 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.salesTop - ==>  Preparing: SELECT p.id AS code, p.product_name AS name, SUM(i.quantity) AS count, SUM(i.subtotal) AS amount FROM sale_order_item i JOIN sale_order o ON o.id = i.order_id JOIN product p ON p.id = i.product_id WHERE o.status IN ('PAID', 'STOCKED', 'DELIVERING', 'SIGNED') GROUP BY p.id, p.product_name ORDER BY count DESC LIMIT 5
+2026-12-16T14:11:44.726251486Z 2026-12-16 22:11:44.726 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.salesTop - ==> Parameters: 
+2026-12-16T14:11:44.727979491Z 2026-12-16 22:11:44.727 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.salesTop - <==      Total: 5
+2026-12-16T14:11:44.728450111Z 2026-12-16 22:11:44.728 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.trend7d - ==>  Preparing: SELECT DATE_FORMAT(created_at, '%m-%d') AS code, DATE_FORMAT(created_at, '%m-%d') AS name, COUNT(*) AS count, IFNULL(SUM(total_amount), 0) AS amount FROM sale_order WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY) GROUP BY DATE_FORMAT(created_at, '%m-%d') ORDER BY code ASC
+2026-12-16T14:11:44.728644377Z 2026-12-16 22:11:44.728 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.trend7d - ==> Parameters: 
+2026-12-16T14:11:44.731059989Z 2026-12-16 22:11:44.730 [http-nio-8080-exec-10] DEBUG c.a.mapper.StatsMapper.trend7d - <==      Total: 7

@@ -1,4 +1,4 @@
-﻿# 校园农产品订购与配送平台（agri-order）
+# 校园农产品订购与配送平台（agri-order）
 
 > 业务主题：贵州山地特色农产品全链路溯源与校园直配联动体系（黔源溯 × 黔鲜校园）
 
@@ -102,7 +102,7 @@ npm run dev
 | `rider_xiaoliu` / `rider_xiaowang` / `rider_xiaozhang` | RIDER | 校园配送站骑手 |
 | `stu_lisiyuan` / `stu_chenyuxin` / `stu_zhaoyiming` / `stu_sunyue` / `stu_zhouzihan` | STUDENT | 学生消费者 |
 
-**演示数据规模**：12 用户 / 6 基地 / 14 品类 / 12 商品 / 15 溯源批次 / 20 订单（覆盖 8 种状态）/ 25 明细 / 19 支付退款流水 / 13 配送任务 / 75 状态日志 / 5 评价 / 43 通知 / 14 溯源调用日志。
+**演示数据规模**：12 用户 / 10 基地 / 14 品类 / 12 商品 / 15 溯源批次 / 20 订单（覆盖 8 种状态）/ 25 明细 / 19 支付退款流水 / 12 配送任务 / 73 状态日志 / 10 评价 / 43 通知 / 14 溯源调用日志。
 
 ---
 
@@ -338,3 +338,22 @@ MySQL 未启动或密码不对，检查 `MYSQL_HOST/MYSQL_USER/MYSQL_PASSWORD`�
 | 跨系统集成 | `integration` 包（RestClient + 降级 + 缓存 + 留痕） |
 | 前端 MVVM | `<script setup>` + Pinia + 路由守卫 + 复用组件 |
 | 容器编排 | Compose 三服务、K8s 全套 + HPA + 压测 |
+
+### JDK 17 / JDK 21 兼容性说明
+
+- 后端 `order-server/pom.xml` 编译目标与 `Dockerfile` 基础镜像采用 **LTS Java 17（`eclipse-temurin:17`）**，编译产出的字节码（class file major version 61）完全兼容在 **JDK 21** 运行时直接运行；
+- 若答辩或评审环境要求严格使用 JDK 21 基础镜像，只需把 `Dockerfile` 中的 `maven:3.9-eclipse-temurin-17` / `eclipse-temurin:17-jre-alpine` 替换为 `maven:3.9-eclipse-temurin-21` / `eclipse-temurin:21-jre-alpine` 并将 `pom.xml` 的 `java.version` 改为 `21` 即可（已在 Dockerfile 头部注记）。
+
+### 第 3 组（G03）与考查方案第五节命名对照
+
+为与三门课程共用及全流程实测录屏/K8s 日志保持内部完全一致，本组以 `agri-order` 为项目前缀，与《02-Docker-期末考查方案》第五节命名示例的一一对应关系如下（交付打包时已按 `02-Docker` 第八节调整为标准 `backend/`、`frontend/`、`k8s/`、`compose.yaml` 结构，且 Compose 交付版仅对外暴露前端 `8081` 端口，仓库已打冻结标签 `v1.0-final`）：
+
+| 考查方案示例（G03） | 本组项目实际命名 | 一致性说明 |
+| --- | --- | --- |
+| Namespace `enterprise-g03` | `agri-order` | 全套 K8s YAML、脚本与 `incident-record.md` 统一使用 |
+| Ingress Host `g03.course.local` | `order.course.local` | `05-ingress.yaml` / `06-ingress.yaml` 与文档统一 |
+| 镜像 `g03-web:v1` / `g03-api:v1` | `agriorder/web:v1` / `agriorder/api:v1` | Compose、K8s 与镜像构建证据一致（带 `:v1` 版本标签） |
+| 服务 `g03-frontend` / `g03-backend` / `g03-mysql` | `web` / `api` / `mysql`（容器名 `order-web` / `order-api` / `order-mysql`） | 与前端 Nginx 反代 `proxy_pass http://api:8080` 及 K8s Service DNS 一致 |
+| 数据库 `ctts_g03` | `agri_order` | 与 `schema.sql`、`seed.sql`、`ConfigMap` 一致 |
+| 事件编号 `INC-G03-001` | `INC-G03-001`（`3 mod 5 = 3 → F3`） | 严格按第 3 组命名规范执行 |
+

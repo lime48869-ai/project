@@ -1,35 +1,128 @@
 {
   "info": {
-    "name": "agri-order 校园农产品订购与配送平台 API 集合（第3组）",
+    "name": "agri-order 校园农产品订购与配送平台 API 全流程测试集合（第3组）",
+    "description": "覆盖健康检查、4角色登录、商品分页、溯源脱敏预览、主流程（下单→支付→备货→抢单→签收）、异常分支（重复支付409）、水平越权403、角色越权403与统计聚合查询",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:18081"
-    },
-    {
-      "key": "token",
-      "value": ""
-    }
+    { "key": "baseUrl", "value": "http://localhost:8081" },
+    { "key": "stuToken", "value": "" },
+    { "key": "merchantToken", "value": "" },
+    { "key": "riderToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "orderId", "value": "" },
+    { "key": "taskId", "value": "" }
   ],
   "item": [
     {
-      "name": "1. 健康检查",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/health"
-      }
+      "name": "01. 健康检查",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
     },
     {
-      "name": "2. 学生登录（自动保存 token）",
+      "name": "02. 学生登录（保存 stuToken）",
       "event": [
         {
           "listen": "test",
           "script": {
             "exec": [
               "const res = pm.response.json();",
-              "if (res.data && res.data.token) { pm.collectionVariables.set(\"token\", res.data.token); }"
+              "if (res.data && res.data.token) { pm.collectionVariables.set('stuToken', res.data.token); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"stu_lisiyuan\",\"password\":\"123456\"}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "03. 商户登录（保存 merchantToken）",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.data && res.data.token) { pm.collectionVariables.set('merchantToken', res.data.token); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"merchant_qiandao\",\"password\":\"123456\"}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "04. 骑手登录（保存 riderToken）",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.data && res.data.token) { pm.collectionVariables.set('riderToken', res.data.token); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"rider_xiaoliu\",\"password\":\"123456\"}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "05. 管理员登录（保存 adminToken）",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.data && res.data.token) { pm.collectionVariables.set('adminToken', res.data.token); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"admin\",\"password\":\"123456\"}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "06. 分页查询商品（动态SQL+多表联查）",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{stuToken}}" }],
+        "url": "{{baseUrl}}/api/products?pageNum=1&pageSize=10"
+      }
+    },
+    {
+      "name": "07. 下单前溯源摘要预览（脱敏+容错）",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{stuToken}}" }],
+        "url": "{{baseUrl}}/api/source/preview/GZ202609180001231"
+      }
+    },
+    {
+      "name": "08. 主流程-学生直接下单（保存 orderId）",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.data && res.data.length > 0) { pm.collectionVariables.set('orderId', String(res.data[0].id)); }"
             ]
           }
         }
@@ -37,67 +130,133 @@
       "request": {
         "method": "POST",
         "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{stuToken}}" }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"username\":\"stu_lisiyuan\",\"password\":\"123456\"}"
+          "raw": "{\"addressId\":1,\"remark\":\"Postman主流程验证\",\"items\":[{\"productId\":1,\"quantity\":1}]}"
         },
-        "url": "{{baseUrl}}/api/auth/login"
+        "url": "{{baseUrl}}/api/orders"
       }
     },
     {
-      "name": "3. 分页查询商品",
+      "name": "09. 主流程-学生模拟支付（CREATED→PAID）",
       "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/products?pageNum=1&pageSize=10"
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{stuToken}}" }],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/pay"
       }
     },
     {
-      "name": "4. 下单前溯源摘要预览（脱敏）",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
+      "name": "10. 异常分支-重复支付被状态机拒绝（预期 409）",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "pm.test('重复支付返回 409', () => pm.expect(res.code).to.eql(409));"
+            ]
           }
-        ],
-        "url": "{{baseUrl}}/api/source/preview/GZ202609180001231"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{stuToken}}" }],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/pay"
       }
     },
     {
-      "name": "5. 我的订单分页",
+      "name": "11. 主流程-商户备货推送平台配送（PAID→STOCKED）",
       "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/orders?pageNum=1&pageSize=10"
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{merchantToken}}" }],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/stock?deliveryMode=PLATFORM"
       }
     },
     {
-      "name": "6. 异常校验-学生越权访问统计看板（预期 403）",
+      "name": "12. 主流程-骑手查询待接任务池（保存 taskId）",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "const oid = Number(pm.collectionVariables.get('orderId'));",
+              "if (Array.isArray(res.data)) {",
+              "  const matched = res.data.find(t => Number(t.orderId) === oid) || res.data[0];",
+              "  if (matched) { pm.collectionVariables.set('taskId', String(matched.id)); }",
+              "}"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
+        "header": [{ "key": "Authorization", "value": "Bearer {{riderToken}}" }],
+        "url": "{{baseUrl}}/api/delivery/tasks?status=PENDING"
+      }
+    },
+    {
+      "name": "13. 主流程-骑手条件更新抢单（STOCKED→DELIVERING）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{riderToken}}" }],
+        "url": "{{baseUrl}}/api/delivery/tasks/{{taskId}}/claim"
+      }
+    },
+    {
+      "name": "14. 主流程-学生确认签收（DELIVERING→SIGNED）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{stuToken}}" }],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/sign"
+      }
+    },
+    {
+      "name": "15. 水平越权校验-学生查他人订单详情（预期 403）",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "pm.test('水平越权返回 403', () => pm.expect(res.code).to.eql(403));"
+            ]
           }
-        ],
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{stuToken}}" }],
+        "url": "{{baseUrl}}/api/orders/2"
+      }
+    },
+    {
+      "name": "16. 角色越权校验-学生访问统计看板（预期 403）",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "pm.test('角色越权返回 403', () => pm.expect(res.code).to.eql(403));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{stuToken}}" }],
+        "url": "{{baseUrl}}/api/stats/overview"
+      }
+    },
+    {
+      "name": "17. 管理员统计聚合查询（预期 200）",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
         "url": "{{baseUrl}}/api/stats/overview"
       }
     }

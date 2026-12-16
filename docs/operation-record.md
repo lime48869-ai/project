@@ -90,3 +90,20 @@ code=200, available=true, traceCodeMasked=GZ2026*******1231, productName=修文�
 | 集群初始化部署 | `bash scripts/deploy-k8s.sh`（`deploy/k8s/00~05`） | MySQL 1 副本、API 2 副本（HPA 2→4）、Web 2 副本与 Ingress `order.course.local` 部署就绪 |
 | 滚动升级与回滚（F3） | `kubectl -n agri-order set image deploy/api api=agriorder/api:v2` → `rollout undo` | `v2` 不存在导致新 Pod 卡在 `ContainerCreating`，`maxUnavailable: 0` 保障 4 个 `v1` 副本无中断；`rollout undo` 后 `/api/health` 恢复 `UP` |
 | HPA 弹性压测（2→4） | 集群内 `xargs -P 60` 请求 `/api/products?pageNum=1&pageSize=50` | CPU 由 `0%` 升至 `363% / 60%`，约 36 秒从 2 副本扩至 4 副本；停压后按 300 秒稳定窗口回收到 2 副本 |
+
+- `evidence/01-image/image-build-and-inspect.txt`：本地构建产物镜像清单及交付包独立上下文字段构建验证；
+- `evidence/02-compose/mysql-persistence-and-config.txt`：删除重建 `order-mysql` 容器后数据持久保留实测与 `compose.yaml` 校验。
+
+## 4. MySQL 容器删除重建数据持久化实测（2026-12-16 组长环境）
+
+```text
+1) 删除前检查：agri_order.sale_order = 20，sys_user = 12
+2) 执行删除（不加 -v，保留命名数据卷 agri-order-mysql-data）：
+   $ docker rm -f order-mysql
+3) 执行重建：
+   $ docker compose -f deploy/docker/docker-compose.yml up -d mysql
+4) 等待健康检查变为 healthy 后复核：
+   agri_order.sale_order = 20，sys_user = 12（数据零丢失）
+   GET http://localhost:8081/api/health -> {"code":200,"message":"success","data":{"status":"UP"}}
+```
+

@@ -1,0 +1,39 @@
+# ============================================================
+# 静态 PersistentVolume 示例（供未启用默认 StorageClass 的集群绑定）
+# 说明：Docker Desktop K8s / Minikube 已内置默认 StorageClass 动态供给，
+#       scripts/deploy-k8s.sh 默认通过 02-mysql.yaml / 03-api.yaml 中的 PVC 自动绑定；
+#       若部署到裸金属或自定义静态存储集群，可先配置 PVC storageClassName: manual 后应用本文件。
+# ============================================================
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: order-mysql-pv
+  labels:
+    app: mysql
+    part-of: agri-order
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /data/agri-order/mysql
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: order-upload-pv
+  labels:
+    app: api
+    part-of: agri-order
+spec:
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /data/agri-order/uploads

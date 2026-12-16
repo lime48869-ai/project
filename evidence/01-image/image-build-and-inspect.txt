@@ -18,3 +18,13 @@ Image=[agritrace/server:1.0.0] User=app ExposedPorts=map[8080/tcp:{}] Size=36610
 Image=[agritrace/web:1.0.0] User= ExposedPorts=map[80/tcp:{}] Size=93848705 WorkDir=
 Image=[agriorder/api:v1] User=app ExposedPorts=map[8080/tcp:{}] Size=342384630 WorkDir=/app
 Image=[agriorder/web:v1] User= ExposedPorts=map[80/tcp:{}] Size=93854711 WorkDir=
+
+=== 交付包独立上下文多阶段构建复核 (2026-12-16 22:50:21) ===
+- 前端构建：docker build -t agriorder/web:v1-verify ./frontend  -> exit=0（Node 20 构建 dist + Nginx 1.25 托管，93.9MB）
+- 后端构建：docker build ./backend（验证 COPY maven-settings.xml / pom.xml / src、Maven 3.9 编译 134 源文件打 app.jar、JRE 17 运行阶段与非 root 用户 app）-> exit=0
+REPOSITORY      TAG         SIZE
+agriorder/api   v1-verify   342MB
+agriorder/web   v1-verify   93.9MB
+agriorder/api   v1          342MB
+agriorder/web   v1          93.9MB
+
